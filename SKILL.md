@@ -1,11 +1,42 @@
 ---
 name: pitchcraft
-description: "Use this skill to build cinematic, judge-ready pitch decks in Salesforce brand. Triggers whenever the user says pitchcraft, wants to \"build a deck,\" \"pitch,\" \"hackathon deck,\" \"demo slides,\" or asks for a Salesforce-branded presentation with story, typography, and animation baked in. Guides the user through discovery (the actual pitch logic — problem, gap, solution, proof, team), scaffolds an HTML deck at 1920×1080 with Manrope + Cormorant italic + IBM Plex Mono, atmospheric Cloud Blue orbs, and reveal animations, and then produces a narrated demo video with three audio options: ElevenLabs (highest quality, free tier works), macOS `say` (robotic fallback), or self-recorded voice with per-slide script + editing instructions."
+description: "Use this skill to build cinematic, judge-ready pitch decks in Salesforce brand. Triggers whenever the user says pitchcraft, wants to \"build a deck,\" \"pitch,\" \"hackathon deck,\" \"demo slides,\" or asks for a Salesforce-branded presentation with story, typography, and animation baked in. Reads authoritative Agentforce/Salesforce brand rules, templates, icons, logos, and audit scripts from the pitchcraft-brand-refs GitHub repo (github.com/mdevSales/pitchcraft-brand-refs), vendored as a git submodule at brand-refs/. Guides the user through discovery (problem, gap, solution, proof, team), scaffolds an HTML deck at 1920×1080 with the brand-locked template, runs layout + typography audits before showing it, and then produces a narrated demo video with three audio options: ElevenLabs (highest quality, free tier works), macOS say (robotic fallback), or self-recorded voice with per-slide script + editing instructions."
 ---
 
 # Pitchcraft
 
 Cinematic Salesforce-branded pitch deck builder + narration + video, from one skill.
+
+## Brand references (source of truth)
+
+All brand rules, template assets, and audit scripts live in a dedicated GitHub repo:
+
+**🔗 [github.com/mdevSales/pitchcraft-brand-refs](https://github.com/mdevSales/pitchcraft-brand-refs)**
+
+The repo is vendored into this skill as a git submodule at `brand-refs/`. Whenever this doc references a brand rule, asset, or template, the authoritative version lives in that repo — never in memory, never in older screenshots.
+
+| Path (local submodule) | GitHub raw URL |
+|---|---|
+| `brand-refs/agentforce-brand-spec.md` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/agentforce-brand-spec.md](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/agentforce-brand-spec.md) |
+| `brand-refs/assets/agentforce-icon-eb50.svg` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/assets/agentforce-icon-eb50.svg](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/assets/agentforce-icon-eb50.svg) |
+| `brand-refs/assets/salesforce-logo-white.svg` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/assets/salesforce-logo-white.svg](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/assets/salesforce-logo-white.svg) |
+| `brand-refs/templates/deck-template.html` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/templates/deck-template.html](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/templates/deck-template.html) |
+| `brand-refs/scripts/fame_audit.py` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/scripts/fame_audit.py](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/scripts/fame_audit.py) |
+| `brand-refs/scripts/fame_typo.py` | [raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/scripts/fame_typo.py](https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/scripts/fame_typo.py) |
+
+**Sync commands:**
+```bash
+# Pull the latest brand refs from GitHub into the skill (do this whenever the spec changes)
+cd ~/.claude/skills/pitchcraft && git submodule update --remote brand-refs
+
+# First-time init on a new machine (also pulls the submodule)
+cd ~/.claude/skills/pitchcraft && git submodule update --init --recursive
+
+# If the submodule folder is empty or missing entirely, clone it fresh
+cd ~/.claude/skills/pitchcraft && rm -rf brand-refs && git clone https://github.com/mdevSales/pitchcraft-brand-refs.git brand-refs
+```
+
+**Fallback:** if the submodule folder is unavailable (fresh checkout without `--recursive`, network hiccup, etc.), fetch the files directly from the raw URLs above using `curl` or `WebFetch` before scaffolding.
 
 ## Invocation
 
@@ -96,7 +127,13 @@ Slugify the product name (lowercase, dashes). Create that directory.
 
 ### Step 3: Scaffold the deck
 
-Read [templates/deck-template.html](templates/deck-template.html) — it's the full VizVoice-caliber HTML deck with 10 slide types (title / scene / stat / critique / reframe / solution / architecture / built / better / close). Copy it into the project as `index.html` and substitute the discovery answers into the `<!-- FILL: … -->` markers. See [templates/copywriting-guide.md](templates/copywriting-guide.md) for how to write each slide's copy at judge-grade quality.
+**First, load the brand references.** Read [brand-refs/agentforce-brand-spec.md](brand-refs/agentforce-brand-spec.md) into context before writing any deck content. This is the authoritative Agentforce/Salesforce brand spec, vendored from [github.com/mdevSales/pitchcraft-brand-refs](https://github.com/mdevSales/pitchcraft-brand-refs). If the submodule folder is empty (fresh clone, or the user hasn't run `git submodule update --init`), fetch the spec directly from the raw GitHub URL before proceeding:
+
+```
+https://raw.githubusercontent.com/mdevSales/pitchcraft-brand-refs/main/agentforce-brand-spec.md
+```
+
+Then read [brand-refs/templates/deck-template.html](brand-refs/templates/deck-template.html) — the full VizVoice-caliber HTML deck with 10 slide types (title / scene / stat / critique / reframe / solution / architecture / built / better / close). Copy it into the project as `index.html` and substitute the discovery answers into the `<!-- FILL: … -->` markers. See [brand-refs/templates/copywriting-guide.md](brand-refs/templates/copywriting-guide.md) for per-slide copy rules.
 
 Then generate:
 - `assets/salesforce-logo-white.svg` — the official Salesforce KO (white-on-dark) horizontal logo. Copy from [brand-refs/assets/salesforce-logo-white.svg](brand-refs/assets/salesforce-logo-white.svg).
