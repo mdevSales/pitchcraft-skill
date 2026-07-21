@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+.tts_cache/
+*.mp3
+*.wav
+*.m4a
+*.mp4
