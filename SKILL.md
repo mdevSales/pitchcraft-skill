@@ -74,7 +74,7 @@ Before I write anything, I need the pitch logic. Please answer these:
 5. **The critique** — Why hasn't this been solved? What do current approaches get wrong?
 6. **The reframe** — The "what if…" question your product answers.
 7. **The solution** — What your product actually does, in plain language. No jargon.
-8. **The proof / architecture** — What's the technical bit that makes it trustworthy or defensible? (For SF-flavored pitches: which platform pieces — Agentforce, Data Cloud, Flow, Apex, Tableau, etc.)
+8. **The proof / architecture** — What's the technical bit that makes it trustworthy or defensible? (For SF-flavored pitches: which platform pieces — Agentforce, Data 360, Flow, Apex, Tableau, etc.)
 9. **The wow moment** — What happens in your live demo that makes someone lean forward?
 10. **The team** — Names and roles. Also: how long did you build it in?
 11. **The one line** — If judges remember one sentence, what is it?
@@ -144,7 +144,7 @@ Then generate:
 
 **Important brand rules (baked into the template — enforce during copy edits; full detail in [brand-refs/agentforce-brand-spec.md](brand-refs/agentforce-brand-spec.md)):**
 - Use the **Salesforce logo + Agentforce icon** lockup on the title slide. Do NOT put third-party marks (Abilityforce, partner logos, etc.) unless the user explicitly listed them in Q optional. If they did, put them in a "partnership" chip under the title.
-- **Do not say "Data 360"** as a brand name. Say **Data Cloud** (two words). If the pitch grounds in Tableau, say "Tableau semantic model via the REST API".
+- **Data 360** is the current Salesforce product name (rebranded from Data Cloud). Write it as "Data 360" in visible copy. **Narration only:** say "Data three sixty," never "Data three hundred sixty." If the pitch grounds in Tableau, say "Tableau semantic model via the REST API".
 - **Agentforce is one word** — spelled that way, spoken that way. Whenever the word appears at ~24px or larger in visible copy, wrap the "f" in the wordmark treatment: `<span class="af-mark">Agent<span class="af-f">f</span>orce</span>`. The template supplies the `skewX(-11deg)` faux-italic and inherits the sans family (never Cormorant serif).
 - **No em dashes in visible copy.** Use commas, periods, colons, or the middle dot `·` instead. Applies to headlines, subtitles, body, and SVG a11y labels; code comments are fine.
 - **Electric Blue 30 (`#0D3DFF`) is the mandatory Agentforce accent.** The template's `--sf-electric-30` token is set to it; every palette should keep it reachable.

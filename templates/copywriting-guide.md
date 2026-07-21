@@ -103,7 +103,7 @@ What your product actually does. In plain English. With an architecture diagram 
   - GOOD: *"VizVoice turns any Tableau dashboard into a conversation."*
 - Architecture diagram (SVG boxes with numbered steps): 4–5 stages, each numbered, tech stack tagged in mono caps below. Data hub in the middle (yellow accent) if you have one.
 
-**Do:** call out the Salesforce pieces by name — Agentforce (one word), Data Cloud, Flow, Apex, Tableau, MuleSoft. Judges love the name-drops when they're accurate.
+**Do:** call out the Salesforce pieces by name — Agentforce (one word), Data 360, Flow, Apex, Tableau, MuleSoft. Judges love the name-drops when they're accurate.
 **Don't:** invent a stack you didn't build.
 
 ---
@@ -183,7 +183,7 @@ The last thing on screen. Simple, human, memorable.
 - **Cut adverbs.** "Really important" → "matters." "Very fast" → "instant."
 - **Use one word Salesforce brand words correctly:**
   - **Agentforce** (one word, capital A).
-  - **Data Cloud** (two words, both capitalized). NEVER "Data 360" unless the user explicitly said so.
+  - **Data 360** — the current Salesforce brand name (rebranded from Data Cloud). Write "Data 360" in visible copy. Narration says "Data three sixty," never "Data three hundred sixty."
   - **Flow** (capitalized when referring to Salesforce Flow).
   - **Apex** (capitalized).
   - **Tableau** (capitalized).
@@ -250,6 +250,6 @@ The template ships the brand-spec shadow (`0 26px 26px rgba(6,106,254,0.30)`) an
 ### Brand words (say them right, always)
 
 - **Agentforce** — one word, capital A. Never "Agent Force," never "AgentForce."
-- **Data Cloud** — two words, both capitalized. **Never write "Data 360" as a brand name** unless the user explicitly asked for it.
+- **Data 360** — the current Salesforce brand name (rebranded from Data Cloud). Always written "Data 360" (not "Data Cloud"). Narration must say "Data three sixty," never "Data three hundred sixty."
 - **Flow**, **Apex**, **Tableau**, **MuleSoft**, **Slack**, **Experience Cloud** — capitalized when referring to the Salesforce product.
 

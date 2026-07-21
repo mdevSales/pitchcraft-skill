@@ -82,7 +82,7 @@ See [brand-refs/docs/HOW-THE-SKILL-WORKS.md](brand-refs/docs/HOW-THE-SKILL-WORKS
 
 - **Electric Blue 30 (`#0D3DFF`)** is the mandatory Agentforce accent.
 - **Agentforce** is one word; at ≥24px, wrapped as `<span class="af-mark">Agent<span class="af-f">f</span>orce</span>` (sans faux-italic, never Cormorant serif).
-- **Data Cloud** is the brand name. Never write "Data 360."
+- **Data 360** is the current brand name (rebranded from Data Cloud). Write "Data 360" in copy; narrate it as "Data three sixty."
 - **No em dashes** in visible deck copy — use commas, periods, or middle dots.
 - **Glass-pill motif** is reserved for three eyebrow-analog labels: title chip, reframe lead, close eyebrow.
 - **Every scaffold runs two audits** (`fame_audit.py` + `fame_typo.py`). Both must return `Total problems: 0`.
