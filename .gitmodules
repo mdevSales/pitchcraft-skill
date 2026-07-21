@@ -1,0 +1,3 @@
+[submodule "brand-refs"]
+	path = brand-refs
+	url = https://github.com/mdevSales/pitchcraft-brand-refs.git
